@@ -1,0 +1,66 @@
+# macOS metadata
+.DS_Store
+
+# Environment variables
+.env
+keys.env
+*.env
+!keys.env.example
+!*.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+vids
+*vids/*
+explain-docker.md
+
+# OpenCode development (separate from runtime)
+opencode.json
+.opencode
+.opencode/node_modules
+.opencode/agents
+.opencode/agents/*
+.opencode/skills
+.opencode/skills/*
+.opencode/mcp
+.opencode/mcp/*
+.opencode/tools
+.opencode/tools/*
+.agents
+.agents/node_modules
+.agents/agents
+.agents/agents/*
+.agents/skills
+.agents/skills/*
+.agents/mcp
+.agents/mcp/*
+.agents/tools
+.agents/tools/*
+AGENTS.md
+!/AGENTS.md
+CLAUDE.md
+
+.secrets/*
+!.secrets/.gitkeep
+
+webs/*
+
+# Generated files (created at runtime)
+practices.db*
+node_modules/
+
+# GraphRepo graph + embedding model cache (generated at runtime)
+.graphrepo/
+
+# Example harness of the course notes (tema 02): tracked
+!teoria/.agents
+
+# Study project of the course notes (tema 02): tracked
+!teoria/assets/projecteTeach/.agents
+!teoria/assets/projecteTeach/.opencode
+!teoria/assets/projecteTeach/opencode.json
+!teoria/assets/projecteTeach/AGENTS.md
