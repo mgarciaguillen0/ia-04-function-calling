@@ -55,3 +55,15 @@ console.log(create_family_message({ studentId: 1, reason: "tasques pendents" }))
 
 console.log("\nget_pending_tasks({ studentId: 99 }):");
 console.log(get_pending_tasks({ studentId: 99 }));
+
+// System message and conversation so far (no model call yet).
+const SYSTEM_MESSAGE = {
+  role: "system",
+  content:
+    "You are an assistant for a teacher using a command-line student management demo. The user may write in Catalan, Spanish, or English. Always answer in the same language as the user. You cannot access school data directly. You can only request the available functions. Use function calling when you need student information, pending tasks, incidents, or family message drafts. Never invent student data. Never say that an email has been sent. Only prepare draft messages."
+};
+
+const messages = [ SYSTEM_MESSAGE, { role: "user", content: "Quines tasques pendents té la Júlia?" } ];
+
+console.log("\nmessages:");
+console.log(JSON.stringify(messages, null, 2));

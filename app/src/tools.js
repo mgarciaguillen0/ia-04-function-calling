@@ -154,3 +154,116 @@ export const TOOLS = {
   add_incident,
   create_family_message
 };
+
+/**
+ * Function calling definitions, one entry per tool.
+ */
+export const TOOL_DEFINITIONS = [
+  {
+    type: "function",
+    function: {
+      name: "get_student_by_name",
+      description:
+        "Look up a student by name (case-insensitive). Use this first to find a student and get their id, which the other tools need as studentId. Returns the student object or an error.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          name: {
+            type: "string",
+            description: "The name of the student to look up."
+          }
+        },
+        required: ["name"]
+      }
+    }
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_pending_tasks",
+      description:
+        "List the pending tasks of a student. Use this when you need to know what work a student still has to hand in. The studentId is the id of an existing student, obtained with get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description: "The id of the student, obtained with get_student_by_name."
+          }
+        },
+        required: ["studentId"]
+      }
+    }
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_incidents",
+      description:
+        "List the incidents of a student, newest first. Use this when you need to review what has happened to a student. The studentId is the id of an existing student, obtained with get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description: "The id of the student, obtained with get_student_by_name."
+          }
+        },
+        required: ["studentId"]
+      }
+    }
+  },
+  {
+    type: "function",
+    function: {
+      name: "add_incident",
+      description:
+        "Record a new incident for a student and save it. Use this when something notable happens to a student and it should be logged. The studentId is the id of an existing student, obtained with get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description: "The id of the student, obtained with get_student_by_name."
+          },
+          text: {
+            type: "string",
+            description: "A short description of the incident."
+          }
+        },
+        required: ["studentId", "text"]
+      }
+    }
+  },
+  {
+    type: "function",
+    function: {
+      name: "create_family_message",
+      description:
+        "Draft a message to the family contact of a student. Use this when the family needs to be informed about something. It only returns a draft and never sends anything. The studentId is the id of an existing student, obtained with get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description: "The id of the student, obtained with get_student_by_name."
+          },
+          reason: {
+            type: "string",
+            description: "The reason for contacting the family."
+          },
+          tone: {
+            type: "string",
+            description: "The tone of the message. Optional, defaults to \"amable\"."
+          }
+        },
+        required: ["studentId", "reason"]
+      }
+    }
+  }
+];
