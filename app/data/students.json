@@ -1,0 +1,18 @@
+{
+  "students": [
+    { "id": 1, "name": "Júlia", "group": "1r DAW", "familyContact": "familia.julia@example.com" },
+    { "id": 2, "name": "Marc", "group": "1r DAW", "familyContact": "familia.marc@example.com" },
+    { "id": 3, "name": "Aina", "group": "2n DAW", "familyContact": "familia.aina@example.com" }
+  ],
+  "tasks": [
+    { "studentId": 1, "title": "Lliurar pràctica HTML", "status": "pending" },
+    { "studentId": 1, "title": "Estudiar per l'examen de Bases de Dades", "status": "pending" },
+    { "studentId": 1, "title": "Fer l'exercici de maquetació amb CSS", "status": "done" },
+    { "studentId": 2, "title": "Lliurar pràctica de JavaScript", "status": "pending" },
+    { "studentId": 2, "title": "Preparar la presentació del projecte", "status": "done" },
+    { "studentId": 3, "title": "Entregar el projecte final", "status": "done" }
+  ],
+  "incidents": [
+    { "studentId": 2, "text": "Ha arribat tard a classe", "date": "2026-06-23T05:58:30.856Z" }
+  ]
+}
