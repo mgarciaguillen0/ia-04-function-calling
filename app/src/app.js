@@ -1,12 +1,8 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  get_student_by_name,
-  get_pending_tasks,
-  get_incidents,
-  create_family_message
-} from "./tools.js";
+import { TOOLS } from "./tools.js";
+import { callModel } from "./llm.js";
 
 // Directory of this file, resolved from import.meta.url (not the current working directory).
 const appDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -40,23 +36,7 @@ export function loadEnvSettings() {
 loadEnvSettings();
 console.log("Function calling CLI demo");
 
-// Call the tools directly (no model) and print each result.
-console.log("\nget_student_by_name({ name: \"Júlia\" }):");
-console.log(get_student_by_name({ name: "Júlia" }));
-
-console.log("\nget_pending_tasks({ studentId: 1 }):");
-console.log(get_pending_tasks({ studentId: 1 }));
-
-console.log("\nget_incidents({ studentId: 2 }):");
-console.log(get_incidents({ studentId: 2 }));
-
-console.log("\ncreate_family_message({ studentId: 1, reason: \"tasques pendents\" }):");
-console.log(create_family_message({ studentId: 1, reason: "tasques pendents" }));
-
-console.log("\nget_pending_tasks({ studentId: 99 }):");
-console.log(get_pending_tasks({ studentId: 99 }));
-
-// System message and conversation so far (no model call yet).
+// System message and conversation so far.
 const SYSTEM_MESSAGE = {
   role: "system",
   content:
@@ -65,5 +45,38 @@ const SYSTEM_MESSAGE = {
 
 const messages = [ SYSTEM_MESSAGE, { role: "user", content: "Quines tasques pendents té la Júlia?" } ];
 
-console.log("\nmessages:");
-console.log(JSON.stringify(messages, null, 2));
+// Call the model once.
+const message = await callModel(messages);
+
+// If the model requested tool calls, execute each one locally.
+if (message.tool_calls) {
+  for (const toolCall of message.tool_calls) {
+    const name = toolCall.function.name;
+    const rawArguments = toolCall.function.arguments;
+
+    console.log("\nTOOL CALL DETECTED");
+    console.log(JSON.stringify({ name, arguments: rawArguments }, null, 2));
+
+    let result;
+    let args;
+    try {
+      args = JSON.parse(rawArguments);
+    } catch {
+      result = { error: "invalid JSON arguments" };
+    }
+
+    if (result === undefined) {
+      if (typeof TOOLS[name] === "function") {
+        result = TOOLS[name](args);
+      } else {
+        result = { error: "unknown function" };
+      }
+    }
+
+    console.log("\nFUNCTION EXECUTED");
+    console.log(JSON.stringify(result, null, 2));
+  }
+} else {
+  console.log("\nmessage.content:");
+  console.log(message.content);
+}
