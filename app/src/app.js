@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  get_student_by_name,
+  get_pending_tasks,
+  get_incidents,
+  create_family_message
+} from "./tools.js";
 
 // Directory of this file, resolved from import.meta.url (not the current working directory).
 const appDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -33,3 +39,19 @@ export function loadEnvSettings() {
 
 loadEnvSettings();
 console.log("Function calling CLI demo");
+
+// Call the tools directly (no model) and print each result.
+console.log("\nget_student_by_name({ name: \"Júlia\" }):");
+console.log(get_student_by_name({ name: "Júlia" }));
+
+console.log("\nget_pending_tasks({ studentId: 1 }):");
+console.log(get_pending_tasks({ studentId: 1 }));
+
+console.log("\nget_incidents({ studentId: 2 }):");
+console.log(get_incidents({ studentId: 2 }));
+
+console.log("\ncreate_family_message({ studentId: 1, reason: \"tasques pendents\" }):");
+console.log(create_family_message({ studentId: 1, reason: "tasques pendents" }));
+
+console.log("\nget_pending_tasks({ studentId: 99 }):");
+console.log(get_pending_tasks({ studentId: 99 }));
