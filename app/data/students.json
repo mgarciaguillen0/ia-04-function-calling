@@ -32,22 +32,22 @@
     },
     {
       "studentId": 1,
-      "title": "Fer l'exercici de maquetació amb CSS",
-      "status": "done"
-    },
-    {
-      "studentId": 2,
-      "title": "Lliurar pràctica de JavaScript",
-      "status": "pending"
-    },
-    {
-      "studentId": 2,
       "title": "Preparar la presentació del projecte",
       "status": "done"
     },
     {
+      "studentId": 2,
+      "title": "Lliurar pràctica SQL",
+      "status": "pending"
+    },
+    {
+      "studentId": 2,
+      "title": "Fer el quiz de Xarxes",
+      "status": "done"
+    },
+    {
       "studentId": 3,
-      "title": "Entregar el projecte final",
+      "title": "Lliurar pràctica de JavaScript",
       "status": "done"
     }
   ],
@@ -56,11 +56,6 @@
       "studentId": 2,
       "text": "Ha arribat tard a classe",
       "date": "2026-06-23T05:58:30.856Z"
-    },
-    {
-      "studentId": 2,
-      "text": "No ha portat el material de classe",
-      "date": "2026-12-10T11:07:03.618Z"
     }
   ]
 }
