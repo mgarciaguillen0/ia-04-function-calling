@@ -48,17 +48,48 @@ const SYSTEM_MESSAGE = {
     "You are an assistant for a teacher using a command-line student management demo. The user may write in Catalan, Spanish, or English. Always answer in the same language as the user. You cannot access school data directly. You can only request the available functions. Use function calling when you need student information, pending tasks, incidents, or family message drafts. Never invent student data. Never say that an email has been sent. Only prepare draft messages.",
 };
 
-// Conversation so far.
+// Read the user question from the command line arguments.
+const userQuestion = process.argv.slice(2).join(" ");
+
+if (userQuestion.trim() === "") {
+  console.log('Usage: npm start -- "question"');
+  process.exit(1);
+}
+
+console.log("\nUSER MESSAGE");
+console.log(userQuestion);
+
 const messages = [
   SYSTEM_MESSAGE,
-  { role: "user", content: "Quines tasques pendents té la Júlia?" },
+  { role: "user", content: userQuestion },
 ];
 
-// Send the conversation to the model once.
-const message = await callModel(messages);
+// Function calling loop: at most 5 model calls.
+const MAX_MODEL_CALLS = 5;
+let finalAnswerReceived = false;
 
-// Handle tool calls or a plain text answer.
-if (message.tool_calls) {
+for (let callCount = 0; callCount < MAX_MODEL_CALLS; callCount++) {
+  const message = await callModel(messages);
+
+  if (!message.tool_calls) {
+    // The first response without tool calls is the final answer,
+    // unless it contains no text either.
+    if (!message.content) {
+      console.log(
+        "\nEMPTY MODEL RESPONSE: no text and no tool calls. If FINISH REASON is length, raise MAX_TOKENS."
+      );
+      process.exit(1);
+    }
+    console.log("\nFINAL MODEL RESPONSE");
+    console.log(message.content);
+    finalAnswerReceived = true;
+    break;
+  }
+
+  // Append the assistant message exactly as it arrived.
+  messages.push(message);
+
+  // Execute each tool call and send the result back to the model.
   for (const toolCall of message.tool_calls) {
     const name = toolCall.function.name;
     const rawArguments = toolCall.function.arguments;
@@ -85,8 +116,20 @@ if (message.tool_calls) {
 
     console.log("\nFUNCTION EXECUTED");
     console.log(JSON.stringify(result, null, 2));
+
+    messages.push({
+      role: "tool",
+      tool_call_id: toolCall.id,
+      content: JSON.stringify(result),
+    });
+
+    console.log("\nTOOL RESULT SENT BACK TO MODEL");
+    console.log(JSON.stringify(result, null, 2));
   }
-} else {
-  console.log("\nmessage.content:");
-  console.log(message.content);
+}
+
+// The loop ended without a final answer.
+if (!finalAnswerReceived) {
+  console.log("\nERROR: reached the maximum number of model calls");
+  process.exit(1);
 }
