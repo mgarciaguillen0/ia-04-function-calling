@@ -66,3 +66,19 @@ console.log(
 
 console.log("\nget_pending_tasks({ studentId: 99 }):");
 console.log(JSON.stringify(get_pending_tasks({ studentId: 99 }), null, 2));
+
+// System message that defines the assistant's behavior.
+const SYSTEM_MESSAGE = {
+  role: "system",
+  content:
+    "You are an assistant for a teacher using a command-line student management demo. The user may write in Catalan, Spanish, or English. Always answer in the same language as the user. You cannot access school data directly. You can only request the available functions. Use function calling when you need student information, pending tasks, incidents, or family message drafts. Never invent student data. Never say that an email has been sent. Only prepare draft messages.",
+};
+
+// Conversation so far. No model is called yet.
+const messages = [
+  SYSTEM_MESSAGE,
+  { role: "user", content: "Quines tasques pendents té la Júlia?" },
+];
+
+console.log("\nmessages:");
+console.log(JSON.stringify(messages, null, 2));
