@@ -190,3 +190,118 @@ export const TOOLS = {
   add_incident,
   create_family_message,
 };
+
+// Tool definitions for function calling (OpenAI chat completions format).
+export const TOOL_DEFINITIONS = [
+  {
+    type: "function",
+    function: {
+      name: "get_student_by_name",
+      description:
+        "Find a student by name, ignoring case and accents. Use this first to obtain the studentId required by the other tools.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          name: {
+            type: "string",
+            description: "The student's name to search for.",
+          },
+        },
+        required: ["name"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_pending_tasks",
+      description:
+        "List the pending tasks of a student. Requires the studentId obtained from get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description:
+              "The id of the student, obtained from get_student_by_name.",
+          },
+        },
+        required: ["studentId"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_incidents",
+      description:
+        "List the incidents of a student, newest first. Requires the studentId obtained from get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description:
+              "The id of the student, obtained from get_student_by_name.",
+          },
+        },
+        required: ["studentId"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "add_incident",
+      description:
+        "Add a new incident for a student with the current date. Requires the studentId obtained from get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description:
+              "The id of the student, obtained from get_student_by_name.",
+          },
+          text: {
+            type: "string",
+            description: "A short description of the incident.",
+          },
+        },
+        required: ["studentId", "text"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "create_family_message",
+      description:
+        "Draft a message to the family contact of a student. It only returns a draft and never sends anything. Requires the studentId obtained from get_student_by_name.",
+      parameters: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          studentId: {
+            type: "integer",
+            description:
+              "The id of the student, obtained from get_student_by_name.",
+          },
+          reason: {
+            type: "string",
+            description: "The reason for contacting the family.",
+          },
+          tone: {
+            type: "string",
+            description: "The tone of the message. Defaults to \"amable\".",
+          },
+        },
+        required: ["studentId", "reason"],
+      },
+    },
+  },
+];
