@@ -56,6 +56,11 @@
       "studentId": 2,
       "text": "Ha arribat tard a classe",
       "date": "2026-06-23T05:58:30.856Z"
+    },
+    {
+      "studentId": 2,
+      "text": "No ha portat el material de classe",
+      "date": "2026-12-24T19:08:14.528Z"
     }
   ]
 }
