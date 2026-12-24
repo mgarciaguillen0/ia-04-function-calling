@@ -1,6 +1,6 @@
-# Function calling CLI demo
+# Function Calling CLI
 
-Minimal Node.js command line demo with student data. No dependencies, no web server.
+Minimal function calling demo with student data.
 
 ## Requirements
 
@@ -8,9 +8,7 @@ Minimal Node.js command line demo with student data. No dependencies, no web ser
 
 ## Run
 
-```sh
+```bash
 cd app
 npm start
 ```
-
-The app loads its settings from `settings.env` and prints `Function calling CLI demo`.
